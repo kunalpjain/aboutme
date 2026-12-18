@@ -4,7 +4,7 @@
 
 ## Local development
 
-Use Node.js 18 or later and npm 9 or later.
+Use Node.js 24 and npm 9 or later.
 
 ```bash
 npm ci

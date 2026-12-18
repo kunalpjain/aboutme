@@ -106,6 +106,19 @@ const reads = [
     'https://blog.bytebytego.com/p/distributed-caching-the-secret-to',
   ],
 ];
+function ExternalLink({ href, className, children }: {
+  href: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  if (!href.startsWith('https://')) throw new Error('External links must use HTTPS');
+  return (
+    <a className={className} href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
+
 function Arrow({ down = false }: { down?: boolean }) {
   return (
     <svg
@@ -231,12 +244,12 @@ function App() {
               <a href="#work" className="pill">
                 Explore my work <Arrow down />
               </a>
-              <a href={github}>
+              <ExternalLink href={github}>
                 GitHub <Arrow />
-              </a>
-              <a href={linkedin}>
+              </ExternalLink>
+              <ExternalLink href={linkedin}>
                 LinkedIn <Arrow />
-              </a>
+              </ExternalLink>
             </div>
           </div>
           <Signal />
@@ -245,13 +258,13 @@ function App() {
           <section className="wrap" id="work">
             <div className="heading">
               <h2>Selected work</h2>
-              <a href={github + '?tab=repositories'}>
+              <ExternalLink href={github + '?tab=repositories'}>
                 All repositories <Arrow />
-              </a>
+              </ExternalLink>
             </div>
             <div className="cards">
               {projects.map((p, i) => (
-                <a key={p.repo} className="card" href={github + '/' + p.repo}>
+                <ExternalLink key={p.repo} className="card" href={github + '/' + p.repo}>
                   <ProjectArt index={i} />
                   <div>
                     <h3>
@@ -260,7 +273,7 @@ function App() {
                     <p>{p.summary}</p>
                     <small>{p.stack}</small>
                   </div>
-                </a>
+                </ExternalLink>
               ))}
             </div>
             <aside id="experience">
@@ -313,9 +326,9 @@ function App() {
                 </div>
                 <div className="resource">
                   {t.url ? (
-                    <a href={t.url}>
+                    <ExternalLink href={t.url}>
                       {t.label} <Arrow />
-                    </a>
+                    </ExternalLink>
                   ) : (
                     t.format
                   )}
@@ -380,9 +393,9 @@ function App() {
                   focus on outcomes - he's an exceptional talent.”
                 </blockquote>
                 <p>Christian Elgart · Sr. Director, Engineering, Identity Services at Adobe</p>
-                <a href={linkedin}>
+                <ExternalLink href={linkedin}>
                   LinkedIn <Arrow />
-                </a>
+                </ExternalLink>
               </details>
             </div>
           </section>
@@ -390,20 +403,20 @@ function App() {
         <section className="wrap" id="writing">
           <h2 id="my-articles">Writing</h2>
           {articles.map(([title, site, url]) => (
-            <a className="essay" key={title} href={url}>
+            <ExternalLink className="essay" key={title} href={url}>
               <strong>{title}</strong>
               <span>
                 {site} <Arrow />
               </span>
-            </a>
+            </ExternalLink>
           ))}
           <details id="articles">
             <summary>On my reading list</summary>
             {reads.map(([title, url]) => (
-              <a className="read" key={title} href={url}>
+              <ExternalLink className="read" key={title} href={url}>
                 {title}
                 <Arrow />
-              </a>
+              </ExternalLink>
             ))}
           </details>
         </section>
@@ -417,8 +430,8 @@ function App() {
           </a>
           <div className="end">
             <span>© Kunal Jain</span>
-            <a href={github}>GitHub</a>
-            <a href={linkedin}>LinkedIn</a>
+            <ExternalLink href={github}>GitHub</ExternalLink>
+            <ExternalLink href={linkedin}>LinkedIn</ExternalLink>
             <a href="#main">Back to top ↑</a>
           </div>
         </div>

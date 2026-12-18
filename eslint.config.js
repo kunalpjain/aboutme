@@ -1,4 +1,7 @@
-module.exports = {
+import { FlatCompat } from '@eslint/eslintrc';
+import js from '@eslint/js';
+
+const rules = {
   root: true,
   env: { browser: true, es2020: true },
   extends: [
@@ -8,7 +11,6 @@ module.exports = {
     'plugin:react/jsx-runtime',
     'plugin:react-hooks/recommended'
   ],
-  ignorePatterns: ['dist', '.eslintrc.cjs'],
   parser: '@typescript-eslint/parser',
   plugins: ['react-refresh', 'react'],
   settings: {
@@ -24,4 +26,10 @@ module.exports = {
     'react/no-unescaped-entities': 'off',
     'react-hooks/exhaustive-deps': 'warn'
   },
-} 
+};
+
+const compat = new FlatCompat({ recommendedConfig: js.configs.recommended });
+export default [
+  { files: ['src/**/*.{ts,tsx}'] },
+  ...compat.config(rules),
+];
