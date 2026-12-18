@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=18.0.0",
+    "node": "^20.19.0 || ^22.13.0 || >=24",
     "npm": ">=9.0.0"
   },
   "dependencies": {
@@ -14,9 +14,9 @@
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && node prerender.mjs",
     "preview": "vite preview",
-    "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 3",
+    "lint": "eslint \"src/**/*.{ts,tsx}\" --report-unused-disable-directives --max-warnings 3",
     "type-check": "tsc --noEmit"
   },
   "browserslist": {
@@ -32,23 +32,22 @@
     ]
   },
   "devDependencies": {
-    "@eslint/config-array": "^0.20.0",
-    "@eslint/object-schema": "^2.1.6",
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^9.39.5",
     "@types/node": "^20.11.24",
     "@types/react": "^18.2.61",
     "@types/react-dom": "^18.2.19",
-    "@typescript-eslint/eslint-plugin": "^6.21.0",
-    "@typescript-eslint/parser": "^6.21.0",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
     "@vitejs/plugin-react": "^4.5.0",
     "autoprefixer": "^10.4.17",
     "esbuild": "^0.25.5",
-    "eslint": "^8.56.0",
+    "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.33.2",
-    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.5",
     "postcss": "^8.4.35",
-    "tailwindcss": "^3.4.1",
     "typescript": "^5.3.3",
-    "vite": "^6.3.5"
+    "vite": "^6.4.6"
   }
 }
